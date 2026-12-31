@@ -72,6 +72,12 @@ class OrderQuery extends Query
      */
     public function resolve($root, $args, $context, ResolveInfo $resolveInfo, Closure $getSelectFields): Order
     {
-        return $this->orderRepository->find($args['id']);
+        $order = $this->orderRepository->find($args['id']);
+        $customer = Auth::guard('customer')->user();
+        if ($order === null || $order->customer_id !== $customer->id) {
+            abort(403);
+        }
+
+        return $order;
     }
 }
