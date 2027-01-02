@@ -127,7 +127,6 @@ class ProductController extends Controller
         $product->update($request->all());
         $this->productRepository->saveProductCategories($product, $request);
 
-        dd($request->all());
         return redirect(route('admin.product.index'));
     }
 
